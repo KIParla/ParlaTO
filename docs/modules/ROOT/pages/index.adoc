@@ -35,28 +35,20 @@ Linear files contain one Transcription Unit (TU) per line with two columns: spea
 [#metadata]
 == Metadata
 
-Each participant and conversation have associated metadata in `metadata/participants.tsv` and `metadata/conversations.tsv`.
+Metadata are in `metadata/participants.tsv` and `metadata/conversations.tsv`. The shared core, the derived fields and all values are described in xref:portal::metadata.adoc[KIParla metadata].
 
-. Participants metadata:
- ** `code`: unique anonymized 5-char identifier. Unknown or occasional participants use the special code `???`.
- ** `gender`: `M` for masculine or `F` for feminine.
- ** `age-range`: 5-year range including the participant's age.
- ** `birth-region`: Italian regionfootnote:[`abruzzo`, `basilicata`, `calabria`, `campania`, `emilia-romagna`, `friuli-venezia-giulia`, `lazio`, `liguria`, `lombardia`, `marche`, `molise`, `piemonte`, `puglia`, `sardegna`, `sicilia`, `toscana`, `trentino-alto-adige`, `umbria`, `valle-d-aosta`, `veneto`] where the participant was born. If outside Italy, the label `estero` is used.
- ** `occupation`: occupation according to https://professioni.istat.it/[ISTAT categories].
- ** `study-level`: highest completed level of education.footnote:[`elementary-school`, `liceo-diploma`, `middle-school`, `phd`, `technical-vocational-diploma`, `university-degree`, `university-degree-ongoing`]
- ** `conversations`: summary of conversations in which the participant appears.
-. Conversations metadata:
- ** `code`: unique conversation identifier.
- ** `type`: type of interaction — for this module, all conversations are `semistructured-interview`.
- ** `duration`: duration in `hh:mm:ss` format.
- ** `participants-number`: number of participants.
- ** `languages`: languages spoken — `italian`, `dialect`, or both.
- ** `participants-relationship`: relationship among speakers — `symmetric` or `asymmetric`.
- ** `moderator`: presence of a moderator.
- ** `topic`: fixed for this module.
- ** `year`: year of collection.
- ** `collection-point`: two-letter code of the collection area — `TO` for Turin.
- ** `participants`: codes of participants in the conversation.
+In addition to the shared core, ParlaTO uses:
+
+[cols="1,2,4",options="header"]
+|===
+| File | Field | In this module
+
+| participants | `birth-region` | Region of birth.
+| conversations | `collection-point` | `TO`.
+| conversations | `languages` | `italian`, `dialect`.
+|===
+
+* All conversations are `semistructured-interview`.
 
 [#verticalized-content]
 == Verticalized content

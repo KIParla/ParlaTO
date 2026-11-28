@@ -60,7 +60,6 @@ TOI054	5-Service-Workers	F	PTD005	piemonte	56-60	technical-vocational-diploma
 TOI055	5-Service-Workers	M	PTD006	piemonte	36-40	technical-vocational-diploma
 TOI056	0-Retired	F	PTB018	piemonte	over85	technical-vocational-diploma
 TOI058	7-Plant-Operators	M	PTD008	piemonte	41-45	technical-vocational-diploma
-TOI058	7-Plant-Operators	M	PTD008	piemonte	41-45	technical-vocational-diploma
 TOI059	4-Clerical-Workers	F	PTD008	piemonte	36-40	technical-vocational-diploma
 TOI060	2-Professionals	M	PTD009	piemonte	41-45	university-degree
 TOI064	2-Professionals	M	PTD010	piemonte	41-45	phd
@@ -98,5 +97,5 @@ TOR007	0-Students	F	PTB015;PTB023	lombardia	21-25	university-degree-ongoing
 TOR009	0-Students	F	PTB021;PTD011;PTB020;PTB019	sicilia	21-25	university-degree-ongoing
 TOR010	N/A	F	PTD013;PTD014	piemonte	N/A	university-degree
 TOR015	2-Professionals	M	PTB024	piemonte	31-35	phd
-??	_	_	PTA005;PTA006;PTA015;PTB004;PTB008;PTB009;PTB014;PTB020;PTD001;PTD008;PTD011;PTD016;PTD019;PTD021;TOD2002;TOD2010;TOD2013;TOD2014;TOD2015	_	_	_
-???	_	_	PTB014	_	_	_
+??	N/A	N/A	PTA005;PTA006;PTA015;PTB004;PTB008;PTB009;PTB014;PTB020;PTD001;PTD008;PTD011;PTD016;PTD019;PTD021;TOD2002;TOD2010;TOD2013;TOD2014;TOD2015	N/A	N/A	N/A
+???	N/A	N/A	PTB014	N/A	N/A	N/A
