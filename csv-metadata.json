@@ -21,7 +21,7 @@
           {
             "name": "type",
             "titles": "type",
-            "dc:description": "Conversation type. Not a closed set across modules — e.g. KIPasti has finer-grained subtypes like 'free-conversation:meal'."
+            "dc:description": "Conversation type. Closed list: exam, lecture, office-hours, free-conversation, semistructured-interview. A module may append a subtype after a colon (e.g. 'free-conversation:meal'): it is not part of the standard and is dropped in KIParla-collection."
           },
           {
             "name": "duration",
@@ -90,44 +90,35 @@
           {
             "name": "occupation",
             "titles": "occupation",
-            "null": "_"
+            "null": "N/A"
           },
           {
             "name": "gender",
             "titles": "gender",
-            "null": "_",
+            "null": "N/A",
             "dc:description": "Commonly F|M, not enforced as a hard constraint."
           },
           {
             "name": "conversations",
             "titles": "conversations",
             "separator": ";",
-            "dc:description": "Semicolon-separated list of conversation codes this participant appears in."
+            "dc:description": "Derived. Semicolon-separated list of conversation codes this participant appears in."
           },
           {
             "name": "birth-region",
             "titles": "birth-region",
-            "null": [
-              "_",
-              "N/A"
-            ]
+            "null": "N/A"
           },
           {
             "name": "age-range",
             "titles": "age-range",
-            "null": [
-              "_",
-              "N/A"
-            ],
+            "null": "N/A",
             "dc:description": "5-year bucket, e.g. 21-25."
           },
           {
             "name": "study-level",
             "titles": "study-level",
-            "null": [
-              "_",
-              "N/A"
-            ]
+            "null": "N/A"
           }
         ],
         "foreignKeys": [
@@ -155,8 +146,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -169,7 +169,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -214,7 +215,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -249,7 +250,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -288,8 +289,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -302,7 +312,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -347,7 +358,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -382,7 +393,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -421,8 +432,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -435,7 +455,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -480,7 +501,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -515,7 +536,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -554,8 +575,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -568,7 +598,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -613,7 +644,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -648,7 +679,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -687,8 +718,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -701,7 +741,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -746,7 +787,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -781,7 +822,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -820,8 +861,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -834,7 +884,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -879,7 +930,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -914,7 +965,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -953,8 +1004,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -967,7 +1027,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -1012,7 +1073,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -1047,7 +1108,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -1086,8 +1147,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -1100,7 +1170,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -1145,7 +1216,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -1180,7 +1251,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -1219,8 +1290,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -1233,7 +1313,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -1278,7 +1359,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -1313,7 +1394,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -1352,8 +1433,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -1366,7 +1456,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -1411,7 +1502,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -1446,7 +1537,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -1485,8 +1576,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -1499,7 +1599,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -1544,7 +1645,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -1579,7 +1680,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -1618,8 +1719,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -1632,7 +1742,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -1677,7 +1788,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -1712,7 +1823,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -1751,8 +1862,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -1765,7 +1885,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -1810,7 +1931,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -1845,7 +1966,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -1884,8 +2005,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -1898,7 +2028,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -1943,7 +2074,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -1978,7 +2109,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -2017,8 +2148,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -2031,7 +2171,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -2076,7 +2217,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -2111,7 +2252,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -2150,8 +2291,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -2164,7 +2314,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -2209,7 +2360,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -2244,7 +2395,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -2283,8 +2434,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -2297,7 +2457,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -2342,7 +2503,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -2377,7 +2538,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -2416,8 +2577,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -2430,7 +2600,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -2475,7 +2646,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -2510,7 +2681,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -2549,8 +2720,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -2563,7 +2743,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -2608,7 +2789,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -2643,7 +2824,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -2682,8 +2863,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -2696,7 +2886,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -2741,7 +2932,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -2776,7 +2967,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -2815,8 +3006,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -2829,7 +3029,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -2874,7 +3075,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -2909,7 +3110,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -2948,8 +3149,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -2962,7 +3172,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -3007,7 +3218,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -3042,7 +3253,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -3081,8 +3292,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -3095,7 +3315,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -3140,7 +3361,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -3175,7 +3396,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -3214,8 +3435,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -3228,7 +3458,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -3273,7 +3504,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -3308,7 +3539,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -3347,8 +3578,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -3361,7 +3601,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -3406,7 +3647,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -3441,7 +3682,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -3480,8 +3721,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -3494,7 +3744,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -3539,7 +3790,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -3574,7 +3825,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -3613,8 +3864,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -3627,7 +3887,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -3672,7 +3933,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -3707,7 +3968,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -3746,8 +4007,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -3760,7 +4030,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -3805,7 +4076,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -3840,7 +4111,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -3879,8 +4150,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -3893,7 +4173,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -3938,7 +4219,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -3973,7 +4254,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -4012,8 +4293,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -4026,7 +4316,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -4071,7 +4362,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -4106,7 +4397,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -4145,8 +4436,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -4159,7 +4459,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -4204,7 +4505,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -4239,7 +4540,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -4278,8 +4579,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -4292,7 +4602,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -4337,7 +4648,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -4372,7 +4683,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -4411,8 +4722,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -4425,7 +4745,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -4470,7 +4791,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -4505,7 +4826,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -4544,8 +4865,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -4558,7 +4888,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -4603,7 +4934,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -4638,7 +4969,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -4677,8 +5008,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -4691,7 +5031,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -4736,7 +5077,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -4771,7 +5112,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -4810,8 +5151,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -4824,7 +5174,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -4869,7 +5220,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -4904,7 +5255,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -4943,8 +5294,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -4957,7 +5317,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -5002,7 +5363,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -5037,7 +5398,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -5076,8 +5437,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -5090,7 +5460,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -5135,7 +5506,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -5170,7 +5541,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -5209,8 +5580,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -5223,7 +5603,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -5268,7 +5649,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -5303,7 +5684,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -5342,8 +5723,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -5356,7 +5746,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -5401,7 +5792,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -5436,7 +5827,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -5475,8 +5866,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -5489,7 +5889,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -5534,7 +5935,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -5569,7 +5970,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -5608,8 +6009,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -5622,7 +6032,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -5667,7 +6078,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -5702,7 +6113,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -5741,8 +6152,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -5755,7 +6175,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -5800,7 +6221,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -5835,7 +6256,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -5874,8 +6295,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -5888,7 +6318,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -5933,7 +6364,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -5968,7 +6399,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -6007,8 +6438,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -6021,7 +6461,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -6066,7 +6507,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -6101,7 +6542,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -6140,8 +6581,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -6154,7 +6604,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -6199,7 +6650,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -6234,7 +6685,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -6273,8 +6724,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -6287,7 +6747,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -6332,7 +6793,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -6367,7 +6828,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -6406,8 +6867,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -6420,7 +6890,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -6465,7 +6936,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -6500,7 +6971,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -6539,8 +7010,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -6553,7 +7033,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -6598,7 +7079,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -6633,7 +7114,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -6672,8 +7153,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -6686,7 +7176,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -6731,7 +7222,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -6766,7 +7257,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -6805,8 +7296,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -6819,7 +7319,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -6864,7 +7365,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -6899,7 +7400,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -6938,8 +7439,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -6952,7 +7462,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -6997,7 +7508,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -7032,7 +7543,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -7071,8 +7582,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -7085,7 +7605,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -7130,7 +7651,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -7165,7 +7686,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -7204,8 +7725,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -7218,7 +7748,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -7263,7 +7794,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -7298,7 +7829,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -7337,8 +7868,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -7351,7 +7891,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -7396,7 +7937,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -7431,7 +7972,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -7470,8 +8011,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -7484,7 +8034,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -7529,7 +8080,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -7564,7 +8115,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -7603,8 +8154,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -7617,7 +8177,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -7662,7 +8223,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -7697,7 +8258,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -7736,8 +8297,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -7750,7 +8320,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -7795,7 +8366,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -7830,7 +8401,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -7869,8 +8440,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -7883,7 +8463,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -7928,7 +8509,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -7963,7 +8544,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -8002,8 +8583,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -8016,7 +8606,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -8061,7 +8652,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -8096,7 +8687,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -8135,8 +8726,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -8149,7 +8749,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -8194,7 +8795,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -8229,7 +8830,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -8268,8 +8869,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -8282,7 +8892,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -8327,7 +8938,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -8362,7 +8973,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -8401,8 +9012,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -8415,7 +9035,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -8460,7 +9081,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -8495,7 +9116,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -8534,8 +9155,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -8548,7 +9178,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -8593,7 +9224,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -8628,7 +9259,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -8667,8 +9298,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -8681,7 +9321,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -8726,7 +9367,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -8761,7 +9402,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -8800,8 +9441,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -8814,7 +9464,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -8859,7 +9510,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -8894,7 +9545,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",
@@ -8933,8 +9584,17 @@
           {
             "name": "speaker",
             "titles": "speaker",
-            "required": true,
-            "dc:description": "Tier ID / participant code."
+            "null": [
+              "environment",
+              "??",
+              "???",
+              "????",
+              "?????",
+              "??????",
+              "???????",
+              "????????"
+            ],
+            "dc:description": "Tier ID / participant code. Exception to the foreign key on participants.tsv: the environment tier (environmental sounds, not a participant) and the placeholders of unidentified speakers (??, ???, ...) are declared as null values, so CSVW validators do not look them up."
           },
           {
             "name": "tu_id",
@@ -8947,7 +9607,8 @@
             "name": "id",
             "titles": "id",
             "datatype": "integer",
-            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id."
+            "null": "_",
+            "dc:description": "Token's true 0-based position within its TU. Recomputed from row order on every patch — always monotonic, unlike token_id. `_` on the `syntactic` rows (components of multiword tokens), which are not positions of the transcription."
           },
           {
             "name": "span",
@@ -8992,7 +9653,7 @@
             "name": "type",
             "titles": "type",
             "required": true,
-            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
+            "dc:description": "Token type flag (tools/dataflags.py:tokentype). Current code emits linguistic|shortpause|nonverbalbehavior|error|warning|unknown|anonymized, plus `syntactic` for the rows of the syntactic words of a multiword token (tools/PIPELINE.md), but this is not enforced as a hard constraint — the code enum has drifted before (see `code_variation` below) and existing files may lag it."
           },
           {
             "name": "meta_label",
@@ -9027,7 +9688,7 @@
             "name": "pace",
             "titles": "pace",
             "null": "_",
-            "dc:description": "Slow=0-5(0),... / Fast=..."
+            "dc:description": "Slow=0-5,... / Fast=..."
           },
           {
             "name": "guesses",

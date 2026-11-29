@@ -898,9 +898,9 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 224-0	TOR001	224	0	dove	dove	_	_	_	_	_	linguistic	_	_	_	Begin=375.606	_	_	_	_
 224-1	TOR001	224	1	stavate	stavate	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 224-2	TOR001	224	2	pri[ma]?	prima	_	_	_	_	_	linguistic	_	_	Intonation=Rising	End=376.617	_	_	_	3-5(56)
-225-0	TOI043	225	0	[>vai]	vai	_	_	_	_	_	linguistic	_	_	_	Begin=376.384	_	Fast=0-3(0)	_	0-3(56)
-225-1	TOI043	225	1	vai	vai	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-3(0)	_	_
-225-2	TOI043	225	2	vai<	vai	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-3(0)	_	_
+225-0	TOI043	225	0	[>vai]	vai	_	_	_	_	_	linguistic	_	_	_	Begin=376.384	_	Fast=0-3	_	0-3(56)
+225-1	TOI043	225	1	vai	vai	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-3	_	_
+225-2	TOI043	225	2	vai<	vai	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-3	_	_
 225-3	TOI043	225	3	vai	vai	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 225-4	TOI043	225	4	pure	pure	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 225-5	TOI043	225	5	[prima	prima	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-5(57)

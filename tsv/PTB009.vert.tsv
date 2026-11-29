@@ -414,7 +414,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 95-2	TOR001	95	2	noi	noi	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-3(23)
 95-3	TOR001	95	3	una	una	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-3(23)
 95-4	TOR001	95	4	pausa]	pausa	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-5(23)
-95-5	TOR001	95	5	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(0)	_	_
+95-5	TOR001	95	5	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	_
 95-6	TOR001	95	6	non	non	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 95-7	TOR001	95	7	voglio	voglio	_	_	_	_	_	linguistic	_	_	_	End=146.947	_	_	_	_
 96-0	TOR003	96	0	[di	di	_	_	_	_	_	linguistic	_	_	_	Begin=145.364	_	_	_	0-2(23)
@@ -2278,7 +2278,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 438-1	TOR001	438	1	piano	piano	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 438-2	TOR001	438	2	piano	piano	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 438-3	TOR001	438	3	no?	no	_	_	_	_	_	linguistic	_	_	Intonation=Rising	End=847.862	_	_	_	_
-439-0	TOR001	439	0	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=847.9	_	Fast=0-4(0)	_	_
+439-0	TOR001	439	0	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=847.9	_	Fast=0-4	_	_
 439-1	TOR001	439	1	immagino	immagino	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 439-2	TOR001	439	2	sia	sia	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 439-3	TOR001	439	3	stato::	stato	_	_	_	_	_	linguistic	_	_	_	_	4x2	_	_	_
@@ -2779,7 +2779,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 517-2	TOI035	517	2	mi	mi	_	_	_	_	_	linguistic	_	_	Volume=Low	_	_	_	_	_
 517-3	TOI035	517	3	ricordo	ricordo	_	_	_	_	_	linguistic	_	_	Volume=Low	_	_	_	_	_
 517-4	TOI035	517	4	più°	più	_	_	_	_	_	linguistic	_	_	Volume=Low	End=1025.219	_	_	_	_
-518-0	TOR003	518	0	>vabbè<	vabbè	_	_	_	_	_	linguistic	_	_	_	Begin=1025.729	_	Fast=0-5(0)	_	_
+518-0	TOR003	518	0	>vabbè<	vabbè	_	_	_	_	_	linguistic	_	_	_	Begin=1025.729	_	Fast=0-5	_	_
 518-1	TOR003	518	1	poi	poi	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 518-2	TOR003	518	2	a	a	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 518-3	TOR003	518	3	un	un	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -3006,7 +3006,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 570-1	TOR001	570	1	operaia	operaia	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 570-2	TOR001	570	2	immagino	immagino	_	_	_	_	_	linguistic	_	_	_	End=1110.24	_	_	_	_
 571-0	TOI035	571	0	[rossa]	rossa	_	_	_	_	_	linguistic	_	_	_	Begin=1110.272|End=1111.043	_	_	_	0-5(95)
-572-0	TOR001	572	0	[>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=1110.272	_	Fast=0-4(0)	_	0-4(95)
+572-0	TOR001	572	0	[>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=1110.272	_	Fast=0-4	_	0-4(95)
 572-1	TOR001	572	1	che	che	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-3(95)
 572-2	TOR001	572	2	ci	ci	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-2(95)
 572-3	TOR001	572	3	fosser]o::	fossero	_	_	_	_	_	linguistic	_	_	_	End=1111.573	6x2	_	_	0-6(95)
@@ -3021,7 +3021,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 575-1	TOR001	575	1	ma	ma	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 575-2	TOR001	575	2	[siamo	siamo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-5(97)
 575-3	TOR001	575	3	an~	an~	_	_	_	_	_	linguistic	_	_	Interrupted=Yes	_	_	_	_	0-3(97)
-575-4	TOR001	575	4	<cin]quantacinque>	cinquantacinque	_	_	_	_	_	linguistic	_	_	_	_	_	Slow=0-15(0)	_	0-3(97)
+575-4	TOR001	575	4	<cin]quantacinque>	cinquantacinque	_	_	_	_	_	linguistic	_	_	_	_	_	Slow=0-15	_	0-3(97)
 575-5	TOR001	575	5	[no:]?	no	_	_	_	_	_	linguistic	_	_	Intonation=Rising	End=1117.429	1x1	_	_	0-2(98)
 576-0	TOR003	576	0	[sì	sì	_	_	_	_	_	linguistic	_	_	_	Begin=1115.081	_	_	_	0-2(97)
 576-1	TOR003	576	1	x]	x	_	_	_	_	_	unknown	_	_	Syllables=1	End=1116.04	_	_	_	0-1(97)
@@ -4309,7 +4309,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 806-5	TOI035	806	5	no:n:	non	_	_	_	_	_	linguistic	_	_	_	_	1x1,2x1	_	_	_
 806-6	TOI035	806	6	usava	usava	_	_	_	_	_	linguistic	_	_	_	End=1544.761	_	_	_	_
 807-0	TOR001	807	0	((ride))	((ride))	_	_	_	_	_	nonverbalbehavior	_	_	_	Begin=1542.154|End=1544.72	_	_	_	_
-808-0	TOR001	808	0	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=1544.768	_	Fast=0-4(0)	_	_
+808-0	TOR001	808	0	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=1544.768	_	Fast=0-4	_	_
 808-1	TOR001	808	1	certo	certo	_	_	_	_	_	linguistic	_	_	_	End=1546.145	_	_	_	_
 809-0	TOR001	809	0	e	e	_	_	_	_	_	linguistic	_	_	_	Begin=1546.202	_	_	_	_
 809-1	TOR001	809	1	quindi	quindi	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -5434,7 +5434,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 1018-6	TOR001	1018	6	quindi	quindi	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1018-7	TOR001	1018	7	cosa	cosa	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1018-8	TOR001	1018	8	facevi?	facevi	_	_	_	_	_	linguistic	_	_	Intonation=Rising	End=1991.23	_	_	_	_
-1019-0	TOR001	1019	0	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=1991.263	_	Fast=0-4(0)	_	_
+1019-0	TOR001	1019	0	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=1991.263	_	Fast=0-4	_	_
 1019-1	TOR001	1019	1	sì	sì	_	_	_	_	_	linguistic	_	_	_	End=1991.831	_	_	_	_
 1020-0	TOI035	1020	0	prendevo	prendevo	_	_	_	_	_	linguistic	_	_	_	Begin=1991.831	_	_	_	_
 1020-1	TOI035	1020	1	le::	le	_	_	_	_	_	linguistic	_	_	_	_	1x2	_	_	_
@@ -5845,9 +5845,9 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 1090-5	TOI035	1090	5	da	da	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1090-6	TOI035	1090	6	corso	corso	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1090-7	TOI035	1090	7	vittorio	vittorio	_	_	_	_	_	linguistic	_	_	_	End=2137.162	_	_	_	_
-1091-0	TOR003	1091	0	[>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=2134.3	_	Fast=0-4(0)	_	0-4(220)
-1091-1	TOR003	1091	1	su	su	_	_	_	_	_	linguistic	_	_	_	_	_	Slow=0-2(0)	_	0-2(220)
-1091-2	TOR003	1091	2	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(1)	_	0-4(220)
+1091-0	TOR003	1091	0	[>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=2134.3	_	Fast=0-4	_	0-4(220)
+1091-1	TOR003	1091	1	su	su	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-2(220)
+1091-2	TOR003	1091	2	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	0-4(220)
 1091-3	TOR003	1091	3	su	su	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-2(220)
 1091-4	TOR003	1091	4	(corso)]	corso	_	_	_	_	_	linguistic	_	_	_	End=2135.724	_	_	0-5(0)	0-5(220)
 1092-0	TOR003	1092	0	ah	ah	_	_	_	_	_	linguistic	_	_	_	Begin=2137.193|End=2137.481	_	_	_	_
@@ -6116,7 +6116,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 1143-0	TOR001	1143	0	ma	ma	_	_	_	_	_	linguistic	_	_	_	Begin=2242.245	_	_	_	_
 1143-1	TOR001	1143	1	poi	poi	_	_	_	_	_	linguistic	_	_	PauseAfter=Yes	_	_	_	_	_
 1143-2	TOR001	1143	2	(.)	(.)	_	_	_	_	_	shortpause	_	_	_	_	_	_	_	_
-1143-3	TOR001	1143	3	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(0)	_	_
+1143-3	TOR001	1143	3	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	_
 1143-4	TOR001	1143	4	mh	mh	_	_	_	_	_	linguistic	_	_	_	End=2243.795	_	_	_	_
 1144-0	TOR001	1144	0	una	una	_	_	_	_	_	linguistic	_	_	_	Begin=2243.83	_	_	_	_
 1144-1	TOR001	1144	1	volta	volta	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -7551,7 +7551,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 1395-8	TOR001	1395	8	la	la	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1395-9	TOR001	1395	9	so[cietà	società	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	2-7(278)
 1395-10	TOR001	1395	10	da]	da	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-2(278)
-1395-11	TOR001	1395	11	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(0)	_	_
+1395-11	TOR001	1395	11	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	_
 1395-12	TOR001	1395	12	di::	di	_	_	_	_	_	linguistic	_	_	_	End=2766.799	1x2	_	_	_
 1396-0	TOI035	1396	0	[e:::h]	eh	_	_	_	_	_	linguistic	_	_	_	Begin=2765.739|End=2766.447	0x3	_	_	0-2(278)
 1397-0	TOI035	1397	0	[una	una	_	_	_	_	_	linguistic	_	_	_	Begin=2766.854	_	_	_	0-3(279)
