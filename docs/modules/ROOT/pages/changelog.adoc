@@ -1,5 +1,13 @@
 = Changelog
 
+== v3.1.2 (2026-11-29)
+
+=== What's Changed
+
+* Normalized all `cioé`, `cioe'`, and unaccented `cioe` variants (including reduced forms like `c(io)é`) to standard `cioè` across `tsv/`, `eaf/`, `linear-enriched/`, and `linear-orthographic/` (151 tokens updated).
+
+link:https://github.com/KIParla/ParlaTO/compare/v3.1.1...v3.1.2[Full Changelog]
+
 == v3.1.1 (2026-11-29)
 
 === What's Changed
