@@ -6594,7 +6594,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 810-4	TOI018	810	4	ha	ha	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 810-5	TOI018	810	5	visto	visto	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 810-6	TOI018	810	6	fa	fa	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
-810-7	TOI018	810	7	>dice<	dice	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(0)	_	_
+810-7	TOI018	810	7	>dice<	dice	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	_
 810-8	TOI018	810	8	tu	tu	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 810-9	TOI018	810	9	cosa	cosa	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 810-10	TOI018	810	10	fai	fai	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_

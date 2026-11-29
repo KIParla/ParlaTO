@@ -127,7 +127,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 29-5	TOI075	29	5	la	la	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 29-6	TOI075	29	6	malavita	malavita	_	_	_	_	_	linguistic	_	_	_	End=53.681	_	_	_	_
 30-0	TOR001	30	0	okay	okay	_	_	_	_	_	linguistic	_	_	_	Begin=53.916|End=54.173	_	_	_	_
-31-0	TOI075	31	0	(>diciamo<)	diciamo	_	_	_	_	_	linguistic	_	_	_	Begin=54.173|End=54.38	_	Fast=0-7(0)	0-7(0)	_
+31-0	TOI075	31	0	(>diciamo<)	diciamo	_	_	_	_	_	linguistic	_	_	_	Begin=54.173|End=54.38	_	Fast=0-7	0-7(0)	_
 32-0	TOR001	32	0	((ride))	((ride))	_	_	_	_	_	nonverbalbehavior	_	_	_	Begin=54.731|End=55.062	_	_	_	_
 33-0	TOR001	33	0	e	e	_	_	_	_	_	linguistic	_	_	_	Begin=55.556	_	_	_	_
 33-1	TOR001	33	1	ha	ha	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_

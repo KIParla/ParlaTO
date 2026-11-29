@@ -2356,7 +2356,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 412-5	TOI041	412	5	dico,	dico	_	_	_	_	_	linguistic	_	_	Intonation=WeaklyRising	End=760.17	_	_	_	_
 413-0	TOR001	413	0	[certo]	certo	_	_	_	_	_	linguistic	_	_	_	Begin=759.02|End=759.53	_	_	_	0-5(157)
 414-0	TOI041	414	0	però	però	_	_	_	_	_	linguistic	_	_	_	Begin=760.297	_	_	_	_
-414-1	TOI041	414	1	>insomma<,	insomma	_	_	_	_	_	linguistic	_	_	Intonation=WeaklyRising	_	_	Fast=0-7(0)	_	_
+414-1	TOI041	414	1	>insomma<,	insomma	_	_	_	_	_	linguistic	_	_	Intonation=WeaklyRising	_	_	Fast=0-7	_	_
 414-2	TOI041	414	2	ho	ho	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 414-3	TOI041	414	3	anche	anche	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 414-4	TOI041	414	4	quarantasei	quarantasei	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -4305,9 +4305,9 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 791-6	TOI041	791	6	architettonico,	architettonico	_	_	_	_	_	linguistic	_	_	Intonation=WeaklyRising	End=1387.28	_	_	_	_
 792-0	TOI041	792	0	c'	c'	_	_	_	_	_	linguistic	_	_	SpaceAfter=No	Begin=1387.352	_	_	_	_
 792-1	TOI041	792	1	è::,	è	_	_	_	_	_	linguistic	_	_	Intonation=WeaklyRising	End=1387.883	0x2	_	_	_
-793-0	TOI041	793	0	>che	che	_	_	_	_	_	linguistic	_	_	_	Begin=1388.18	_	Fast=0-3(0)	_	_
-793-1	TOI041	793	1	ne	ne	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-2(0)	_	_
-793-2	TOI041	793	2	so<	so	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-2(0)	_	_
+793-0	TOI041	793	0	>che	che	_	_	_	_	_	linguistic	_	_	_	Begin=1388.18	_	Fast=0-3	_	_
+793-1	TOI041	793	1	ne	ne	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-2	_	_
+793-2	TOI041	793	2	so<	so	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-2	_	_
 793-3	TOI041	793	3	c'	c'	_	_	_	_	_	linguistic	_	_	SpaceAfter=No	_	_	_	_	_
 793-4	TOI041	793	4	è	è	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 793-5	TOI041	793	5	le	le	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_

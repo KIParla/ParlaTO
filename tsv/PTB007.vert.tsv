@@ -106,7 +106,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 30-1	TOR004	30	1	sì	sì	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 30-2	TOR004	30	2	dimmela	dimmela	_	_	_	_	_	linguistic	_	_	_	End=53.764	_	_	_	_
 31-0	TOI021	31	0	eh	eh	_	_	_	_	_	linguistic	_	_	_	Begin=53.775|End=54.166	_	_	_	_
-32-0	TOI021	32	0	>allora<	allora	_	_	_	_	_	linguistic	_	_	_	Begin=54.252	_	Fast=0-6(0)	_	_
+32-0	TOI021	32	0	>allora<	allora	_	_	_	_	_	linguistic	_	_	_	Begin=54.252	_	Fast=0-6	_	_
 32-1	TOI021	32	1	sono	sono	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 32-2	TOI021	32	2	nata	nata	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 32-3	TOI021	32	3	a	a	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -265,7 +265,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 68-1	TOR004	68	1	sono	sono	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 68-2	TOR004	68	2	emigrati	emigrati	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 68-3	TOR004	68	3	perché?	perché	_	_	_	_	_	linguistic	_	_	Intonation=Rising	End=131.841	_	_	_	_
-69-0	TOR004	69	0	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=133.255	_	Fast=0-4(0)	_	_
+69-0	TOR004	69	0	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	Begin=133.255	_	Fast=0-4	_	_
 69-1	TOR004	69	1	tu	tu	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 69-2	TOR004	69	2	lo	lo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 69-3	TOR004	69	3	sai	sai	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -3476,7 +3476,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 623-0	TOI021	623	0	scappate	scappate	_	_	_	_	_	linguistic	_	_	_	Begin=1423.37	_	_	_	_
 623-1	TOI021	623	1	di	di	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 623-2	TOI021	623	2	nuovo	nuovo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
-623-3	TOI021	623	3	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(0)	_	_
+623-3	TOI021	623	3	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	_
 623-4	TOI021	623	4	diciamo	diciamo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 623-5	TOI021	623	5	scappate	scappate	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 623-6	TOI021	623	6	ma	ma	_	_	_	_	_	linguistic	_	_	_	End=1426.251	_	_	_	_
@@ -6437,7 +6437,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 1122-7	TOR004	1122	7	uscire	uscire	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1122-8	TOR004	1122	8	da	da	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1122-9	TOR004	1122	9	sole	sole	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
-1122-10	TOR004	1122	10	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(0)	_	_
+1122-10	TOR004	1122	10	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	_
 1122-11	TOR004	1122	11	dovevi::	dovevi	_	_	_	_	_	linguistic	_	_	_	End=2551.05	5x2	_	_	_
 1123-0	TOI021	1123	0	[no::	no	_	_	_	_	_	linguistic	_	_	_	Begin=2551.058	1x2	_	_	0-2(147)
 1123-1	TOI021	1123	1	eravamo	eravamo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-7(147)
@@ -6784,7 +6784,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 1188-9	TOI021	1188	9	posto]	posto	_	_	_	_	_	linguistic	_	_	_	End=2675.718	_	_	_	0-5(163)
 1189-0	TOR004	1189	0	[dritti	dritti	_	_	_	_	_	linguistic	_	_	_	Begin=2674.043	_	_	_	0-6(163)
 1189-1	TOR004	1189	1	sì	sì	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-2(163)
-1189-2	TOR004	1189	2	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(0)	_	0-4(163)
+1189-2	TOR004	1189	2	>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	0-4(163)
 1189-3	TOR004	1189	3	giusto]	giusto	_	_	_	_	_	linguistic	_	_	_	End=2675.719	_	_	_	0-6(163)
 1190-0	TOI021	1190	0	eh	eh	_	_	_	_	_	linguistic	_	_	_	Begin=2675.79|End=2676.094	_	_	_	_
 1191-0	TOI021	1191	0	allora	allora	_	_	_	_	_	linguistic	_	_	_	Begin=2676.299	_	_	_	_
@@ -10922,7 +10922,7 @@ token_id	speaker	tu_id	id	span	form	lemma	upos	xpos	feats	deprel	type	meta_label
 1939-1	TOR004	1939	1	[compara]ndo	comparando	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-7(272)
 1939-2	TOR004	1939	2	i	i	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1939-3	TOR004	1939	3	termini:	termini	_	_	_	_	_	linguistic	_	_	_	_	6x1	_	_	_
-1939-4	TOR004	1939	4	[>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4(0)	_	0-4(273)
+1939-4	TOR004	1939	4	[>cioè<	cioè	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-4	_	0-4(273)
 1939-5	TOR004	1939	5	alle	alle	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-4(273)
 1939-6	TOR004	1939	6	cose	cose	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-4(273)
 1939-7	TOR004	1939	7	di	di	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-2(273)
