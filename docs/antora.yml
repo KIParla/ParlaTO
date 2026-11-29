@@ -1,5 +1,5 @@
 name: ParlaTO
 title: ParlaTO
-version: '3.1.1'
+version: '3.1.2'
 nav:
   - modules/ROOT/nav.adoc
