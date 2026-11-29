@@ -2,6 +2,19 @@
 
 == v4.0.0 (2026-11-29)
 
+### Breaking schema change (v2 `.vert.tsv`, 22 columns)
+
+- Renamed `jefferson_feats` to `transcription_feats`
+- Moved `SpaceAfter=No` into its own `space_after` column (`SpaceAfter=No` or `_`)
+- Added `sent_id`, `iu_id`, and `head` columns (`_` placeholders)
+- Removed deprecated `xpos` and `meta_label` columns
+- Unified pseudonymized `@` tokens under `type = linguistic` with `Anonymized=Yes` in `transcription_feats`
+- Regenerated `tsv/`, `linear-enriched/`, `linear-orthographic/` (now including `@` pseudonymized tokens), and `csv-metadata.json`
+
+link:https://github.com/KIParla/ParlaTO/compare/v3.1.2...v4.0.0[Full Changelog]
+
+== v4.0.0 (2026-11-29)
+
 === What's Changed
 
 * **Breaking schema change (v2 `.vert.tsv`, 22 columns)**: renamed `jefferson_feats` to `transcription_feats`, moved `SpaceAfter=No` to the dedicated `space_after` column, added `sent_id`, `iu_id`, and `head` columns (`_` placeholders), removed deprecated `xpos` and `meta_label` columns, and unified pseudonymized `@` tokens under `type = linguistic` with `Anonymized=Yes` in `transcription_feats`.
