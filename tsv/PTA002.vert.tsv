@@ -414,8 +414,8 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 106-4	TOI002	106	_	_	4	sto	sto	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 106-5	TOI002	106	_	_	5	sui	sui	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 106-6	TOI002	106	_	_	6	cantieri	cantieri	_	_	_	_	_	linguistic	_	PauseAfter=Yes	_	_	_	_	_	_
-106-7	TOI002	106	_	_	7	(.)	(.)	_	_	_	_	_	shortpause	_	_	_	_	_	_	_	_
-106-8	TOI002	106	_	_	8	[noi]	noi	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-3(18)
+106-7	TOI002	106	_	_	7	[(.)	(.)	_	_	_	_	_	shortpause	_	_	_	_	_	_	_	X(18)
+106-8	TOI002	106	_	_	8	noi]	noi	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-3(18)
 106-9	TOI002	106	_	_	9	siamo:	siamo	_	_	_	_	_	linguistic	_	_	_	_	4x1	_	_	_
 106-10	TOI002	106	_	_	10	un'	un'	_	_	_	_	_	linguistic	_	_	SpaceAfter=No	_	_	_	_	_
 106-11	TOI002	106	_	_	11	azienda	azienda	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -617,8 +617,8 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 143-3	TOI003	143	_	_	3	delibera	delibera	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 143-4	TOI003	143	_	_	4	all'	all'	_	_	_	_	_	linguistic	_	_	SpaceAfter=No	_	_	_	_	_
 143-5	TOI003	143	_	_	5	autocircolazione	autocircolazione	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
-143-6	TOI003	143	_	_	6	[O]	o	_	_	_	_	_	linguistic	_	PauseAfter=Yes|Volume=High	_	_	_	_	_	0-1(29)
-143-7	TOI003	143	_	_	7	(.)	(.)	_	_	_	_	_	shortpause	_	_	_	_	_	_	_	_
+143-6	TOI003	143	_	_	6	[O	o	_	_	_	_	_	linguistic	_	PauseAfter=Yes|Volume=High	_	_	_	_	_	0-1(29)
+143-7	TOI003	143	_	_	7	(.)]	(.)	_	_	_	_	_	shortpause	_	_	_	_	_	_	_	X(29)
 143-8	TOI003	143	_	_	8	bocciarla	bocciarla	_	_	_	_	_	linguistic	_	_	_	End=242.02	_	_	_	_
 144-0	TOR001	144	_	_	0	[okay]	okay	_	_	_	_	_	linguistic	_	_	_	Begin=240.435|End=241.27	_	_	_	0-4(29)
 145-0	TOR001	145	_	_	0	okay	okay	_	_	_	_	_	linguistic	_	_	_	Begin=242.03	_	_	_	_
