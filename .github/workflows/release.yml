@@ -4,6 +4,8 @@ name: Release Module
 # It reads the version from CITATION.cff, creates the tag, and opens a
 # DRAFT release pre-filled with auto-generated notes (commits since last tag).
 # Review and edit the draft on GitHub, then publish it manually.
+# Publishing updates the changelog. The collection and the NoSketch data are rebuilt
+# locally afterwards (tools/regenerate_local.py).
 
 on:
   workflow_dispatch:
@@ -26,17 +28,6 @@ jobs:
         run: |
           VERSION=$(grep '^version:' CITATION.cff | awk '{print $2}')
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-
-      - name: Update docs/antora.yml version
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          sed -i "s/^version:.*/version: '${{ steps.version.outputs.version }}'/" docs/antora.yml
-          git add docs/antora.yml
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update docs version to ${{ steps.version.outputs.version }}"
-            git push origin main
-          fi
 
       - name: Check tag does not already exist
         run: |
