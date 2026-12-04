@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.1.0 (2026-12-04)
+
+### Highlights
+- Added lemma, UPOS, and syntactic-word rows for 2 conversations (`PTA002`, `PTB005`).
+- Applied transcription and code-variation updates from `lemmatization-project` and regenerated the affected layered EAF and linear files.
+- Restored overlap brackets on short pauses from pre-switch_NVB sources.
+
 ## v4.0.0 (2026-11-29)
 
 ### Breaking schema change (v2 `.vert.tsv`, 22 columns)
