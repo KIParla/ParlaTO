@@ -347,7 +347,7 @@ TO055	okay
 TO043	perché dormiva sempre dal fidanzato
 TO043	però a viverci con lui non ci voleva andare ma intanto era sempre a casa sua
 TO043	e poi studiava moda quindi già era una testa un po' un po' particolare un po' fuori di testa e
-TO055	~kay
+TO055	okay
 TO043	e tipo stava sveglia fino alle quattro del mattino a disegnare abiti e poi non ci potevi parlare mai di un discorso serio perché non capiva niente era stranissima non puliva mai
 TO043	eh le venivan sempre fuori idee strane
 TO043	tipo una volta mi ricordo che ci aveva chiesto

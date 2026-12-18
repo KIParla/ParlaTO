@@ -2713,7 +2713,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 350-18	TO043	350	_	_	18	testa	testa	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 350-19	TO043	350	_	_	19	e:	e	_	_	_	_	_	linguistic	_	_	_	End=915.522	0x1	_	_	_
 351-0	TO055	351	_	_	0	((ride))	((ride))	_	_	_	_	_	nonverbalbehavior	_	_	_	Begin=912.532	_	_	_	_
-351-1	TO055	351	_	_	1	[~kay].	~kay	_	_	_	_	_	linguistic	_	Intonation=Falling|Interrupted=Yes	_	End=913.842	_	_	_	0-4(96)
+351-1	TO055	351	_	_	1	[(o)kay].	okay	_	_	_	_	_	linguistic	_	Intonation=Falling	_	End=913.842	_	_	0-1(0)	0-4(96)
 352-0	TO043	352	_	_	0	e	e	_	_	_	_	_	linguistic	_	_	_	Begin=915.853	_	_	_	_
 352-1	TO043	352	_	_	1	tipo	tipo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 352-2	TO043	352	_	_	2	stava	stava	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
