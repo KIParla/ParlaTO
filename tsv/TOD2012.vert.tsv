@@ -2346,7 +2346,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 343-6	TO056	343	_	_	6	erasmus	erasmus	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 343-7	TO056	343	_	_	7	spagnoli	spagnoli	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 343-8	TO056	343	_	_	8	che::	che	_	_	_	_	_	linguistic	_	_	_	End=840.535	2x2	_	_	_
-344-0	TO056	344	_	_	0	'ndo	'ndo	_	_	_	_	_	linguistic	_	Truncated=Yes	_	Begin=840.612	_	_	_	_
+344-0	TO056	344	_	_	0	ndo	ndo	_	_	_	_	_	linguistic	_	_	_	Begin=840.612	_	_	_	_
 344-1	TO056	344	_	_	1	vanno	vanno	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 344-2	TO056	344	_	_	2	vanno	vanno	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 344-3	TO056	344	_	_	3	((ride))	((ride))	_	_	_	_	_	nonverbalbehavior	_	_	_	End=842.247	_	_	_	_
@@ -3942,7 +3942,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 569-0	TO056	569	_	_	0	però::	però	_	_	_	_	_	linguistic	_	_	_	Begin=1357.939	3x2	_	_	_
 569-1	TO056	569	_	_	1	>insomma<	insomma	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-7	_	_
 569-2	TO056	569	_	_	2	con	con	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
-569-3	TO056	569	_	_	3	'sta	'sta	_	_	_	_	_	linguistic	_	Truncated=Yes	_	_	_	_	_	_
+569-3	TO056	569	_	_	3	sta	sta	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 569-4	TO056	569	_	_	4	storia	storia	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 569-5	TO056	569	_	_	5	dei	dei	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 569-6	TO056	569	_	_	6	tornelli	tornelli	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -4297,7 +4297,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 618-5	TO056	618	_	_	5	aveva	aveva	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 618-6	TO056	618	_	_	6	xxx	xxx	_	_	_	_	_	unknown	_	Syllables=3	_	_	_	_	_	_
 618-7	TO056	618	_	_	7	con	con	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
-618-8	TO056	618	_	_	8	'sto	'sto	_	_	_	_	_	linguistic	_	Truncated=Yes	_	_	_	_	_	_
+618-8	TO056	618	_	_	8	sto	sto	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 618-9	TO056	618	_	_	9	mito	mito	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 618-10	TO056	618	_	_	10	delle	delle	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 618-11	TO056	618	_	_	11	origini	origini	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -7892,7 +7892,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 1223-7	TO056	1223	_	_	7	[mi	mi	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-2(63)
 1223-8	TO056	1223	_	_	8	ritrovo	ritrovo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-7(63)
 1223-9	TO056	1223	_	_	9	tutto	tutto	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-5(63)
-1223-10	TO056	1223	_	_	10	'sto	'sto	_	_	_	_	_	linguistic	_	Truncated=Yes	_	_	_	_	_	0-4(63)
+1223-10	TO056	1223	_	_	10	sto	sto	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-3(63)
 1223-11	TO056	1223	_	_	11	casino	casino	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-6(63)
 1223-12	TO056	1223	_	_	12	in]	in	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	0-2(63)
 1223-13	TO056	1223	_	_	13	casa	casa	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -7956,7 +7956,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 1237-4	TO056	1237	_	_	4	altro	altro	_	_	_	_	_	linguistic	_	_	_	End=2652.654	_	_	_	_
 1238-0	TO056	1238	_	_	0	perché	perché	_	_	_	_	_	linguistic	_	_	_	Begin=2653.084	_	_	_	_
 1238-1	TO056	1238	_	_	1	tutto	tutto	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
-1238-2	TO056	1238	_	_	2	'sto	'sto	_	_	_	_	_	linguistic	_	Truncated=Yes	_	_	_	_	_	_
+1238-2	TO056	1238	_	_	2	sto	sto	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1238-3	TO056	1238	_	_	3	casino	casino	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1238-4	TO056	1238	_	_	4	è	è	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1238-5	TO056	1238	_	_	5	succeso	succeso	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -7982,7 +7982,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 1241-3	TO056	1241	_	_	3	>avevano<	avevano	_	_	_	_	_	linguistic	_	_	_	_	_	Fast=0-7	_	_
 1241-4	TO056	1241	_	_	4	regalat[o	regalato	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	7-8(69)
 1241-5	TO056	1241	_	_	5	questo:]	questo	_	_	_	_	_	linguistic	_	_	_	End=2661.27	5x1	_	_	0-6(69)
-1242-0	TO071	1242	_	_	0	['sto	'sto	_	_	_	_	_	linguistic	_	Truncated=Yes	_	Begin=2660.545	_	_	_	0-4(69)
+1242-0	TO071	1242	_	_	0	[sto	sto	_	_	_	_	_	linguistic	_	_	_	Begin=2660.545	_	_	_	0-3(69)
 1242-1	TO071	1242	_	_	1	vibrato]re	vibratore	_	_	_	_	_	linguistic	_	_	_	End=2661.35	_	_	_	0-7(69)
 1243-0	TO056	1243	_	_	0	questo	questo	_	_	_	_	_	linguistic	_	_	_	Begin=2661.619	_	_	_	_
 1243-1	TO056	1243	_	_	1	vibratore	vibratore	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -8035,7 +8035,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 1248-4	TO056	1248	_	_	4	hanno	hanno	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1248-5	TO056	1248	_	_	5	usato	usato	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1248-6	TO056	1248	_	_	6	loro	loro	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
-1248-7	TO056	1248	_	_	7	'sto	'sto	_	_	_	_	_	linguistic	_	Truncated=Yes	_	_	_	_	_	_
+1248-7	TO056	1248	_	_	7	sto	sto	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1248-8	TO056	1248	_	_	8	vibratore	vibratore	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1248-9	TO056	1248	_	_	9	che	che	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 1248-10	TO056	1248	_	_	10	secondo	secondo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
