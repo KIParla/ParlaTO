@@ -8843,7 +8843,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 1084-5	TO057	1084	_	_	5	<bifami[gliare]>	bifamigliare	_	_	_	_	_	linguistic	_	_	_	_	_	Slow=0-12	_	6-12(323)
 1084-6	TO057	1084	_	_	6	((ride))	((ride))	_	_	_	_	_	nonverbalbehavior	_	_	_	_	_	_	_	_
 1084-7	TO057	1084	_	_	7	carinissima.	carinissima	_	_	_	_	_	linguistic	_	Intonation=Falling	_	End=2732.08	_	_	_	_
-1085-0	TO071	1085	_	_	0	[~gliare].	~gliare	_	_	_	_	_	linguistic	_	Intonation=Falling|Interrupted=Yes	_	Begin=2729.8|End=2730.382	_	_	_	0-7(323)
+1085-0	TO071	1085	_	_	0	[~gliare].	bifamigliare	_	_	_	_	_	linguistic	_	Intonation=Falling|CoCompletes=1084-5	_	Begin=2729.8|End=2730.382	_	_	_	0-7(323)
 1086-0	TO057	1086	_	_	0	e::hm	ehm	_	_	_	_	_	linguistic	_	PauseAfter=Yes	_	Begin=2733.131	0x2	_	_	_
 1086-1	TO057	1086	_	_	1	(.)	(.)	_	_	_	_	_	shortpause	_	_	_	_	_	_	_	_
 1086-2	TO057	1086	_	_	2	po:i	poi	_	_	_	_	_	linguistic	_	_	_	_	1x1	_	_	_

@@ -115,7 +115,7 @@ TO044	[non capiv]a niente dicevo bom va là son fottuta eccetera,
 TO044	poi in realtà <sono andata a scuola ho conosciuto già tanta gente mi sono iniziata a integrare eccetera>,
 TO044	e::h=mh,
 TO044	e:::h e lei se n'è andata via,
-TO044	e son stata poi tre settimane da sola: i:n ~sta camera doppia che è stato fighissimo perché,
+TO044	e son stata poi tre settimane da sola: i:n sta camera doppia che è stato fighissimo perché,
 TO044	<avevo molto spazio molta libertà> eccetera, l'unica cosa è che ero in questo residence,
 TO055	okay.
 TO044	che era in centro ma:=mh,
@@ -303,7 +303,7 @@ TO044	e::h=mh,
 TO044	e poi nei weekend invece andavamo magari,
 TO044	nei dintorni di boston,
 TO044	cioè con i treni che lì fun[zionavano] benissimo cioè quelli al di fuori,
-TO055	[mh ~kay].
+TO055	[mh (o)kay].
 TO055	okay.
 TO044	e:: tipo un fine settimana siamo andati:,
 TO044	sapevo che:=mhmh uno scrittore che:: (turo) aveva scritto un libr[o: eh] sulle rive di un lago lì,

@@ -875,7 +875,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 117-6	TO044	117	_	_	6	da	da	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 117-7	TO044	117	_	_	7	sola:	sola	_	_	_	_	_	linguistic	_	_	_	_	3x1	_	_	_
 117-8	TO044	117	_	_	8	i:n	in	_	_	_	_	_	linguistic	_	_	_	_	0x1	_	_	_
-117-9	TO044	117	_	_	9	~sta	~sta	_	_	_	_	_	linguistic	_	Interrupted=Yes	_	_	_	_	_	_
+117-9	TO044	117	_	_	9	sta	sta	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 117-10	TO044	117	_	_	10	camera	camera	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 117-11	TO044	117	_	_	11	doppia	doppia	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 117-12	TO044	117	_	_	12	che	che	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
@@ -2405,7 +2405,7 @@ token_id	speaker	tu_id	sent_id	iu_id	id	span	form	lemma	upos	feats	head	deprel	t
 304-11	TO044	304	_	_	11	di	di	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
 304-12	TO044	304	_	_	12	fuori,	fuori	_	_	_	_	_	linguistic	_	Intonation=WeaklyRising	_	End=841.723	_	_	_	_
 305-0	TO055	305	_	_	0	[mh	mh	_	_	_	_	_	linguistic	_	_	_	Begin=839.623	_	_	_	0-2(76)
-305-1	TO055	305	_	_	1	~kay].	~kay	_	_	_	_	_	linguistic	_	Intonation=Falling|Interrupted=Yes	_	End=840.093	_	_	_	0-4(76)
+305-1	TO055	305	_	_	1	(o)kay].	okay	_	_	_	_	_	linguistic	_	Intonation=Falling	_	End=840.093	_	_	0-1(0)	0-4(76)
 306-0	TO055	306	_	_	0	okay.	okay	_	_	_	_	_	linguistic	_	Intonation=Falling	_	Begin=841.723|End=842.155	_	_	_	_
 307-0	TO044	307	_	_	0	e::	e	_	_	_	_	_	linguistic	_	_	_	Begin=842.211	0x2	_	_	_
 307-1	TO044	307	_	_	1	tipo	tipo	_	_	_	_	_	linguistic	_	_	_	_	_	_	_	_
